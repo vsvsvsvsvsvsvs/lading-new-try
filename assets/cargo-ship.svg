@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 42">
+  <title>Container ship</title>
+  <g stroke="#354642" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M56 19v-8h8v8m-6-8V8h3v3" fill="#e7dfc9" stroke-width="1.7"/>
+    <path d="M58 14h4" fill="none" stroke-width="1.8"/>
+    <path d="M11 20v-6h13v6m4 0v-6h12v6m4 0v-6h9v6M20 13V8h12v5m4 0V8h11v5" fill="#82928a" stroke-width="1.5"/>
+    <path d="M20 13V8h12v5Z" fill="#ac7152" stroke-width="1.5"/>
+    <path d="M5 19.5 68 18l-7 11H17Z" fill="#344743" stroke-width="1.5"/>
+    <path d="m13 25 50-1-2.5 4.5-43 .2Z" fill="#a96c51" stroke="none"/>
+    <path d="M5 32q4 2.4 8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0" fill="none" stroke-width="1.7"/>
+  </g>
+</svg>

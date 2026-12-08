@@ -3,35 +3,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vadim Schadnik — Berlin</title>
-<meta name="description" content="Vadim Schadnik, a financial controller in Berlin. Work, politics and music profiles.">
+<meta name="description" content="Vadim Schadnik, a financial controller in Berlin. Finance, politics, support for Ukraine and music.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; connect-src https://v6.bvg.transport.rest https://v6.vbb.transport.rest">
 <meta name="theme-color" content="#f6f5f0">
 <meta property="og:title" content="Vadim Schadnik — Berlin">
-<meta property="og:description" content="Vadim Schadnik, a financial controller in Berlin. Work, politics and music profiles.">
+<meta property="og:description" content="Vadim Schadnik, a financial controller in Berlin. Finance, politics, support for Ukraine and music.">
 <meta property="og:type" content="website">
-<link rel="icon" href="./assets/mark.png">
-<link rel="stylesheet" href="./assets/site.css"><script src="./assets/station.js" defer></script>
+<link rel="icon" href="./assets/favicon-train.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/site.css">
+<link rel="stylesheet" href="./assets/route.css">
+<link rel="stylesheet" href="./assets/opening.css">
+<script src="./assets/station.js" defer></script>
+<script defer src="./assets/arrivals.js"></script>
 </head>
 <body id="top" class="page-home"><a class="skip" href="#main">Skip to content</a>
 <div class="shell">
-<header><div class="brand-group"><a class="brand" href="./" aria-label="Vadim Schadnik, home"><span class="monogram" aria-hidden="true">vs<i>.</i></span></a>
-  <button class="station-switch" type="button" aria-label="Kottbusser Tor. Send the U1 to Görlitzer Bahnhof" title="Send the U1 to Görlitzer Bahnhof" hidden>
-    <span class="line-number" aria-hidden="true">U1</span>
-    <span class="station-name" aria-hidden="true">Kotti</span>
-    <span class="station-direction" aria-hidden="true"></span>
-  </button>
-</div>
-<nav aria-label="Main navigation"><a href="./" aria-current="page">Index</a><a href="./work/">Work</a><a href="./politics/">Politics</a><a href="./music/">Music</a></nav><a class="contact-top" href="mailto:vadim@schadnik.com">shoot me an email <span class="mail-animation" aria-hidden="true"><i class="mail-launcher"></i><i class="mail-envelope"></i></span></a>
-<div class="rail" aria-hidden="true"><div class="train"><i></i><i></i></div></div></header>
-<main id="main">
-<section class="cover" aria-labelledby="name">
-  <img src="./assets/berlin.webp" srcset="./assets/berlin-small.webp 720w, ./assets/berlin.webp 1536w" sizes="(max-width: 630px) 100vw, (max-width: 1384px) 90vw, 1240px" width="1536" height="1024" fetchpriority="high" alt="A monochrome impression of a Berlin train crossing a steel viaduct">
-  <h1 id="name">Vadim</h1>
+<header><a class="arrival-board" href="https://www.bvg.de/en/connections/station-overview/u-goerlitzer-bahnhof" title="Görlitzer Bahnhof · arrivals and station info at BVG">
+  <span class="board-head"><b>U3</b><span>Görlitzer Bahnhof</span><small class="board-status">BVG</small></span>
+  <span class="board-lines"><span class="board-message">Station info at BVG ↗</span></span>
+</a>
+<nav aria-label="Main navigation"><a href="./" aria-current="page">Index</a><a href="./work/">Work</a><a href="./politics/">Politics</a><a href="./ukraine/">Ukraine</a><a href="./music/">Music</a></nav><a class="contact-top insta-link" href="https://www.instagram.com/vs777_/" aria-label="find me on instagram, @vs777_"><span>find me on instagram</span><span class="photoautomat" aria-hidden="true"><img src="./assets/photoautomat.svg" width="38" height="37" alt=""><i></i></span></a>
+</header>
+<section class="railway" aria-label="U3 from Kottbusser Tor to Warschauer Straße">
+  <div class="rail-diagram">
+    <ol class="rail-stations">
+      <li class="rail-station terminal"><img src="./assets/kotti.svg" width="112" height="57" alt=""><span>Kottbusser Tor</span><button type="button" class="rail-motion" aria-label="Pause the miniature train" title="Pause the miniature train" hidden><i aria-hidden="true"></i></button></li>
+      <li class="rail-station"><img src="./assets/goerlitzer.svg" width="128" height="58" alt=""><span>Görlitzer Bahnhof</span></li>
+      <li class="rail-station"><img src="./assets/schlesisches-tor.svg" width="146" height="70" alt=""><span>Schlesisches Tor</span></li>
+      <li class="rail-station terminal"><span>Warschauer Straße</span><img src="./assets/warschauer.svg" width="112" height="57" alt=""></li>
+    </ol>
+    <div class="rail-track" aria-hidden="true"><div class="shuttle"><div class="train"><b></b><b></b><b></b></div></div></div>
+  </div>
 </section>
-<div class="cover-intro"><p>I’m a financial controller in Berlin. Outside work, you’ll find me following politics or digging through records.</p>
-<a class="highlight-link" href="./politics/#election-night">Watch my election-night highlight <span class="arr arrow-ne" aria-hidden="true"></span></a></div>
-<section class="index-section" id="index" aria-labelledby="index-title"><div class="index-head">
-<h2 id="index-title">The index<span>.</span></h2></div><div class="entries"><a class="entry" href="./work/"><div class="art art-work" aria-hidden="true"><div class="grid-sheet"></div><div class="iso left-face"></div><div class="iso right-face"></div><div class="iso top-face"></div><div class="art-cross"></div></div><div class="entry-meta">Finance &amp; analytics</div><div class="entry-title">Work <span class="arr arrow-east" aria-hidden="true"></span></div></a><a class="entry" href="./politics/"><div class="art art-politics" aria-hidden="true"><div class="sheaf sheet-back"></div><div class="sheaf sheet-mid"></div><div class="sheaf sheet-front"><i></i><b></b><em></em><small></small></div></div><div class="entry-meta">Public affairs</div><div class="entry-title">Politics <span class="arr arrow-east" aria-hidden="true"></span></div></a><a class="entry" href="./music/"><div class="art art-music" aria-hidden="true"><div class="record"><div class="label"><i></i></div></div><div class="sleeve"></div></div><div class="entry-meta">Listening profiles</div><div class="entry-title">Music <span class="arr arrow-east" aria-hidden="true"></span></div></a></div></section>
+<main id="main">
+<div class="opening">
+<section class="cover" aria-labelledby="name">
+  <div class="cover-print">
+  <a class="photo-frame" href="./assets/berlin.webp" aria-label="View the full Berlin photograph">
+    <img src="./assets/berlin.webp" srcset="./assets/berlin-small.webp 720w, ./assets/berlin.webp 1536w" sizes="(max-width: 760px) 100vw, min(76vw, 1150px)" width="1536" height="1024" fetchpriority="high" alt="A U-Bahn train blurs across a steel viaduct in Berlin.">
+  </a>
+  </div>
+
+</section>
+<div class="cover-copy">
+  <h1 id="name">Vadim</h1>
+  <div class="cover-intro">
+    <p>Hi, I’m a financial controller from Berlin, working between Frankfurt am Main and Warsaw. Off the clock, I get involved in politics, support Ukraine, dig through records and run around Kreuzberg.</p>
+    <a class="highlight-link" href="./politics/#election-night">Watch my US presidential election-night highlight <span class="arr arrow-ne" aria-hidden="true"></span></a>
+  </div>
+</div>
+<section class="index-section" id="index" aria-label="Explore Work, Politics, Ukraine, and Music">
+  <div class="entries">
+    <a class="entry entry-work" href="./work/">
+      <span class="entry-title">Work</span><img class="entry-mark" src="./assets/cargo-ship.svg" width="74" height="42" alt="">
+      <span class="entry-caption"><strong>Financial Controlling</strong><span>Business Controlling</span><span>Procurement Controlling</span></span>
+    </a>
+    <a class="entry" href="./politics/">
+      <span class="entry-title">Politics</span><img class="entry-mark" src="./assets/three-arrows.svg" width="68" height="42" alt="">
+      <span class="entry-caption">Covering the US elections, German politics and Eastern European affairs</span>
+    </a>
+    <a class="entry" href="./ukraine/">
+      <span class="entry-title">Ukraine</span><img class="entry-mark volia" src="./assets/volia.svg" width="44" height="48" alt="Ukrainian trident">
+      <span class="entry-caption">Supporting Ukraine in their fight &amp; liberating my homeland</span>
+    </a>
+    <a class="entry" href="./music/">
+      <span class="entry-title">Music</span><img class="entry-mark" src="./assets/record-mark.svg" width="64" height="42" alt="">
+      <span class="entry-caption">Listening profiles and day 2 day tunes</span>
+    </a>
+  </div>
+</section>
+
+</div>
 </main>
 <footer><span>© Vadim Schadnik</span><a href="mailto:vadim@schadnik.com">vadim@schadnik.com <span class="arr arrow-ne" aria-hidden="true"></span></a><a href="#top">Back to top <span class="arr arrow-up" aria-hidden="true"></span></a></footer></div></body></html>

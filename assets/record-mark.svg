@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 42"><title>Vinyl record</title>
+ <g transform="rotate(-16 32 22)">
+ <ellipse cx="32" cy="21" rx="26" ry="15" fill="#333d34"/>
+ <g fill="none" stroke="#e4dfce" stroke-width="1.2"><path d="M11 22c1 6 10 10 20 11m6-23c9 1 15 4 16 8m-39 4c1 4 7 7 14 8"/></g>
+ <ellipse cx="32" cy="21" rx="9" ry="5.5" fill="#cab68a"/><ellipse cx="32" cy="21" rx="2" ry="1.3" fill="#333d34"/>
+ </g></svg>

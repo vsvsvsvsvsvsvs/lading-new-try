@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 42"><title>Iron Front Three Arrows</title>
+ <defs><path id="shaft" d="M22 4h7L12 29h5L3 38l2-16 3 4z"/></defs>
+ <g fill="#803e32"><use href="#shaft"/><use href="#shaft" x="17"/><use href="#shaft" x="34"/></g>
+</svg>

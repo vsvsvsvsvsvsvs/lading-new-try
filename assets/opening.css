@@ -1,0 +1,78 @@
+.page-home { --paper: #eeede5; --ink: #232720; }
+.opening {
+  --hero-height: clamp(390px, min(44vw, 61svh), 670px);
+  display: grid; grid-template-columns: minmax(0,1fr);
+}
+.cover {
+  grid-area: 1/1; display: block; position: relative; height: var(--hero-height);
+  margin: 0 calc(-1 * var(--gutter)); background: #22241f; isolation: isolate;
+}
+.cover::after { content: none; }
+.cover-print, .cover-print::before { position: absolute; inset: 0; }
+.cover-print::before {
+  content: ''; background: linear-gradient(90deg, #1d211dd9 8%, #20211dbd 55%, #20211d2e),
+    url('berlin-small.webp') left 50% / cover; filter: blur(7px); transform: scale(1.035);
+}
+.cover .photo-frame {
+  position: absolute; right: 0; top: 0; bottom: 0; aspect-ratio: 3/2;
+  max-width: 100%; display: block; cursor: zoom-in;
+}
+.cover .photo-frame img { position: static; display: block; width: 100%; height: 100%; object-fit: contain; mask-image: linear-gradient(90deg, transparent, black 17%); }
+
+.cover-copy {
+  grid-area: 1/1; position: relative; z-index: 1; align-self: center; justify-self: start;
+  display: grid; gap: clamp(14px,2.1svh,22px); max-width: min(45%, 530px); padding: 18px 0 34px;
+  pointer-events: none; color: #f9f4e7;
+}
+.cover-copy h1 {
+  margin: 0 0 0 -.062em; font: italic clamp(90px, 12.2vw, 171px)/.86 var(--serif);
+  letter-spacing: -.083em; color: #f8f2e3;
+}
+.cover-intro { display: grid; justify-items: start; gap: 12px; padding: 0; }
+.cover-intro p { width: auto; max-width: 39ch; font-size: clamp(16px,1.3vw,20px); line-height: 1.42; }
+.highlight-link { pointer-events: auto; white-space: normal; border-color: currentColor; }
+.index-section {
+  grid-area: 2/1; position: relative; z-index: 1; margin: -20px 0 0; padding: 3px;
+  background: #ede9dc; border: 1px solid #44483c; box-shadow: 0 3px 0 #33372c18;
+}
+.entries { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0; border: 1px solid #78796a; }
+.entry {
+  display: grid; grid-template-columns: minmax(0,1fr) max-content; grid-template-rows: auto 1fr;
+  align-content: start; gap: 6px 5px; padding: clamp(10px,1vw,17px) clamp(10px,1.25vw,19px);
+  color: #272a23; background: url('grain.png') repeat, #ede9dc; background-blend-mode: soft-light;
+}
+.entry + .entry { border-left: 1px solid #868678; }
+.entry-title { grid-area: 1/1; align-self: center; display: block; margin: 0; font: 500 clamp(28px,2.7vw,41px)/1 var(--serif); letter-spacing: -.062em; }
+.entry-mark { grid-area: 1/2; width: clamp(33px,3.8vw,57px); height: 30px; object-fit: contain; object-position: right center; }
+.entry-mark.volia { width: auto; height: 32px; }
+.entry-caption { grid-area: 2/1/3/3; font: 13px/1.29 var(--sans); color: #44483c; max-width: 37ch; }
+.entry-work .entry-caption > * { display: block; }
+.entry-work .entry-caption strong { font-weight: 600; color: #292e27; }
+.entry:is(:hover,:focus-visible) { background-color: #dfdbcb; }
+.entry:is(:hover,:focus-visible) .entry-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .1em; }
+.entry:focus-visible { outline-offset: -4px; }
+.page-home footer { margin-top: clamp(32px,4.4vw,68px); }
+@media (min-width: 761px) and (max-height: 720px) {
+  .cover-copy h1 { font-size: clamp(86px,min(12vw,20svh),145px); }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .cover { height: auto; aspect-ratio: 3/2; }
+  .cover-print::before { display: none; }
+  .cover .photo-frame { inset: 0; }
+  .cover .photo-frame img { mask-image: none; }
+  .cover-copy { display: contents; }
+  .cover-copy h1 { grid-area: 1/1; align-self: end; z-index: 1; margin: 0 0 10%; font-size: clamp(64px,15vw,126px); text-shadow: 0 2px 6px #15191140; }
+  .cover-intro { grid-area: 3/1; padding: 21px 0 0; gap: 9px; color: var(--ink); }
+  .cover-intro p { max-width: 46ch; }
+  .index-section { margin: -13px -4px 0; }
+  .page-home footer { margin-top: 30px; }
+}
+@media (max-width: 690px) {
+  .entries { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .entry { gap: 5px 3px; padding: 9px 10px; }
+  .entry:nth-child(odd) { border-left: 0; }
+  .entry:nth-child(n+3) { border-top: 1px solid #868678; }
+  .entry-title { font-size: clamp(24px,6.6vw,34px); }
+  .entry-caption { font-size: 12px; }
+  .entry-mark, .entry-mark.volia { height: 25px; }
+}

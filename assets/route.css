@@ -1,0 +1,117 @@
+.shell { --gutter: clamp(18px, 4.5vw, 70px); width: min(100%,1536px); padding-inline: var(--gutter); }
+header { min-height: 66px; border-bottom: 1px solid var(--ink); }
+.railway { --rail: #376660; --inset: clamp(44px, 7vw, 104px); padding: 5px var(--inset) 26px; }
+.rail-diagram { position: relative; height: clamp(40px, 4vw, 57px); }
+.rail-stations { list-style: none; padding: 0; margin: 0; }
+.rail-station {
+  position: absolute; bottom: 1px; left: var(--stop); transform: translateX(-50%);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.rail-station:nth-child(1) { --stop: 0%; }
+.rail-station:nth-child(2) { --stop: calc(100% / 3); }
+.rail-station:nth-child(3) { --stop: calc(200% / 3); }
+.rail-station:nth-child(4) { --stop: 100%; }
+.rail-station img { display: block; width: clamp(58px,6.1vw,89px); height: auto; }
+.rail-station span { position: absolute; top: calc(100% + 6px); white-space: nowrap; text-align:center; font: 12px/1.1 var(--mono); color: #485148; }
+.rail-station.terminal { width: calc(2 * var(--inset)); align-items: center; gap: 5px; }
+.terminal img { width: clamp(63px,6.3vw,96px); }
+.terminal span { position: static; white-space: normal; font: 600 14px/1.12 var(--sans); text-align: left; }
+.rail-track { position: absolute; inset: auto 0 0; height: 3px; border-block: 1px solid var(--rail); pointer-events: none; }
+.rail-station::after {
+  content: ''; position: absolute; left: 50%; bottom: -3px; transform: translateX(-50%); z-index: 1;
+  width: 7px; height: 7px; border: 1.5px solid var(--rail); border-radius: 50%; background: var(--paper);
+}
+.rail-track .shuttle { position: absolute; z-index: 2; inset: 0; }
+.train { position: absolute; left: 0; bottom: 1px; transform: translateX(-50%); display: flex; gap: 2px; }
+.train b { width: clamp(19px,2.1vw,29px); height: clamp(12px,1.08vw,16px); position: relative; border: 1px solid #554b34; border-radius: 2.5px; background: #eabb46; box-shadow: inset 0 -2px #d49c36; }
+.train b::before { content: ''; position: absolute; inset: 2px 2px auto; height: 42%; background: repeating-linear-gradient(90deg, #303f3c 0 4px,transparent 4px 5.5px); }
+.train b::after { content: ''; position: absolute; inset: auto 3px -2px; height: 2px; border-inline: 3px solid #383e37; }
+@keyframes u3-shuttle {
+  0%,6% { transform: translateX(0); }
+  29%,36% { transform: translateX(calc(100% / 3)); }
+  61%,68% { transform: translateX(calc(200% / 3)); }
+  94%,100% { transform: translateX(100%); }
+}
+.rail-track.running .shuttle { animation: u3-shuttle 16s ease-in-out infinite alternate; }
+.rail-track.is-paused .shuttle { animation-play-state: paused; }
+.rail-motion { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 3px; cursor: pointer; border: 0; background: transparent; color: var(--ink); }
+.rail-motion[hidden] { display: none; }
+.rail-motion b { padding: 3px 4px; background: #346e70; color: #fff; font: bold 11px/1 var(--sans); }
+.rail-motion i { width: 7px; height: 8px; border-inline: 2px solid currentColor; }
+.rail-motion[data-paused="true"] i { width: 0; border: solid transparent; border-width: 4px 0 4px 7px; border-left-color: currentColor; }
+.rail-motion:focus-visible { outline: 2px solid #995035; outline-offset: 3px; }
+@media (min-width: 901px) {
+  .terminal span { transform: translateY(-4px); }
+}
+@media (min-width: 1100px) {
+  .terminal span { white-space: nowrap; }
+}
+@media (max-width: 900px) {
+  .railway { --inset: clamp(32px, 7.8vw, 67px); padding-bottom: 38px; }
+  .rail-station.terminal { width: auto; }
+  .terminal span { position: absolute; top: calc(100% + 6px); width: calc(2 * var(--inset)); text-align: center; font-size: 13px; }
+}
+@media (max-width: 500px) {
+  .railway { padding-top: 3px; }
+  .rail-diagram { height: 34px; }
+  .rail-station img { width: clamp(41px,13vw,60px); }
+  .rail-station.terminal img { width: clamp(54px,16vw,73px); }
+  .rail-station span { width: clamp(64px,18vw,82px); white-space: normal; font-size: 11px; }
+  .terminal span { font-size: 12px; }
+}
+.profile-ukraine { background: #e2e4d9 url("grain.png"); background-blend-mode: soft-light; color: #263d3f; }
+.profile-ukraine .volia-print { position: absolute; right: 1%; top: 7%; width: 37%; height: auto; opacity: .75; }
+
+/* The miniature train has its own control, separate from the real arrivals. */
+.rail-station .rail-motion { position: absolute; z-index: 3; inset: -2px -3px -4px; width: auto; height: auto; min-height: 28px; padding: 0; justify-content: flex-end; align-items: flex-start; }
+.rail-motion i { border-color: #6b756a; transform: scale(.75); }
+@media (max-width: 900px) { .rail-station .rail-motion { bottom: -28px; } }
+
+.arrival-board {
+  width: 253px; max-width: 100%; justify-self: start; display: grid; align-content: center;
+  gap: 5px; padding: 7px 10px 8px; border-radius: 3px; border: 2px solid #444940;
+  color: #ffce75; background: radial-gradient(circle,#a27f3e29 .7px, transparent .9px) 0 0 / 3px 3px, #20231d;
+  font-family: var(--mono); font-variant-numeric: tabular-nums; line-height: 1.05;
+  box-shadow: inset 0 1px 3px #1117;
+}
+.board-head { display: flex; align-items: baseline; gap: 5px; font: 600 12px/1.1 var(--sans); color: #e4d7b5; }
+.board-head b { align-self: center; padding: 1px 3px; background: #eaba68; color: #24261e; font: 700 11px/1 var(--mono); }
+.board-status { margin-left: auto; font: 600 9px/1 var(--mono); text-transform: uppercase; }
+.board-lines { min-height: 2.3em; display: grid; align-content: center; gap: 2px; font: 12px/1.15 var(--mono); }
+.board-row { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: baseline; column-gap: 6px; }
+.board-direction { overflow-wrap: anywhere; }
+.board-time { color: #d3b88a; font-size: 11px; }
+.board-count { text-align: right; min-width: 4.6ch; white-space: nowrap; }
+.arrival-board:hover .board-head > span { text-decoration: underline; text-underline-offset: 2px; }
+.insta-link { font: 500 13px/1.15 var(--sans); padding-inline: 5px 0; border: 0; }
+.insta-link:is(:hover,:focus-visible) > span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+.photoautomat { display: inline-block; flex: none; width: 40px; height: 37px; position: relative; }
+.photoautomat img { width: 100%; height: 100%; }
+.photoautomat i {
+  position: absolute; top: 67%; left: 55%; width: 6px; height: 11px; transform-origin: center top;
+  border: 1px solid #544f42; background: repeating-linear-gradient(#edebdb 0 1px,#667269 1px 3px,#edebdb 3px 4px);
+  transform: rotate(-13deg) scaleY(.55); transition: transform .24s;
+}
+.insta-link:is(:hover,:focus-visible) .photoautomat i { transform: rotate(-18deg) scaleY(1.05); }
+.profile-ukraine .volia-print { width: auto; height: 60%; inset: 14% 7% auto auto; }
+@media (max-width: 760px) {
+  header { grid-template-columns: minmax(0,1fr) auto; gap: 3px 10px; }
+  .arrival-board { width: 250px; padding: 6px 7px; }
+  .insta-link { white-space: normal; text-align: left; min-height: 44px; max-width: 126px; }
+  .photoautomat { width: 31px; height: 30px; }
+}
+@media (max-width: 475px) {
+  .board-row { grid-template-columns: minmax(0,1fr) auto; }
+  .board-time { display: none; }
+  .board-count { min-width: 0; }
+  .insta-link { max-width: 102px; }
+}
+@media (max-width: 400px) {
+  .board-status { font-size: 8px; } .board-head { gap: 2px; font-size: 11px; }
+  .board-lines { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .photoautomat i { transition: none; } }
+@media (max-width: 350px) {
+  .rail-station:not(.terminal) span { font-size: 10px; }
+  .rail-station.terminal span { font-size: 11px; }
+}
